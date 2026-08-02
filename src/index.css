@@ -153,3 +153,151 @@
   font-size: 22px;
 line-height: 32px;
 }
+
+/* Formal participant tiles and controls for the live interview screen. */
+.interview-page {
+  height: 100%;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: #f5f7fb;
+}
+
+.interview-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 24px;
+  border-bottom: 1px solid #e2e8f0;
+  background: #ffffff;
+}
+
+.interview-stage {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: min(100%, 960px);
+  margin: 0 auto;
+  padding: 20px;
+}
+
+.participant-stack {
+  display: grid;
+  grid-template-rows: repeat(2, minmax(0, 1fr));
+  flex: 1;
+  gap: 16px;
+}
+
+.participant-tile {
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  border: 2px solid #e2e8f0;
+  border-radius: 16px;
+  background: #ffffff;
+  transition: border-color 180ms ease, box-shadow 180ms ease;
+}
+
+.participant-avatar {
+  display: grid;
+  width: 52px;
+  height: 52px;
+  place-items: center;
+  border-radius: 9999px;
+  background: #1e3a5f;
+  color: #ffffff;
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+
+.call-controls {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  min-height: 72px;
+  padding: 10px;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  background: #ffffff;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+}
+
+.call-control-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 16px;
+  border-radius: 10px;
+  color: #334155;
+  font-size: 0.875rem;
+  font-weight: 700;
+  transition: color 160ms ease, background-color 160ms ease;
+}
+
+.call-control-button svg { width: 19px; height: 19px; }
+.call-control-button:hover, .call-control-active { background: #e8f0ff; color: #1d4ed8; }
+.end-call-button { color: #b91c1c; }
+.end-call-button:hover { background: #dc2626; color: #ffffff; }
+
+.transcript-drawer {
+  position: fixed;
+  z-index: 20;
+  right: 20px;
+  bottom: 20px;
+  display: flex;
+  flex-direction: column;
+  width: min(390px, calc(100vw - 40px));
+  height: min(560px, calc(100dvh - 40px));
+  overflow: hidden;
+  border: 1px solid #dbe3ee;
+  border-radius: 18px;
+  background: #ffffff;
+  box-shadow: 0 18px 60px rgba(15, 23, 42, 0.2);
+}
+
+.transcript-drawer-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding: 18px;
+  border-bottom: 1px solid #e2e8f0;
+}
+.transcript-drawer-header h2 { font-size: 1rem; font-weight: 700; color: #0f172a; }
+.transcript-drawer-header p { margin-top: 2px; font-size: 0.8125rem; color: #64748b; }
+.drawer-close { display: grid; width: 32px; height: 32px; place-items: center; border-radius: 8px; color: #475569; }
+.drawer-close:hover { background: #f1f5f9; }
+
+.transcript-list { flex: 1; overflow-y: auto; padding: 16px; background: #f8fafc; }
+.transcript-message { width: fit-content; max-width: 88%; margin-bottom: 14px; padding: 10px 12px; border-radius: 4px 14px 14px; background: #eaf0fb; color: #1e293b; font-size: 0.9375rem; line-height: 1.45; }
+.transcript-message-user { margin-left: auto; border-radius: 14px 4px 14px 14px; background: #1e3a5f; color: #ffffff; }
+.transcript-role { margin-bottom: 3px; font-size: 0.6875rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; color: #526b8d; }
+.transcript-message-user .transcript-role { color: #bfdbfe; }
+.empty-transcript { margin: 36px 10px; text-align: center; color: #64748b; font-size: 0.875rem; }
+
+.speaking-ring {
+  border-color: #2563eb;
+  animation: speaking-ring-pulse 1.5s ease-in-out infinite;
+}
+
+@keyframes speaking-ring-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(37, 99, 235, 0.12); }
+  50% { box-shadow: 0 0 0 6px rgba(37, 99, 235, 0.18); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .speaking-ring { animation: none; }
+}
+
+@media (max-width: 640px) {
+  .interview-header { padding: 14px 16px; }
+  .interview-stage { padding: 14px; }
+  .participant-stack { grid-template-rows: repeat(2, minmax(0, 1fr)); }
+  .call-control-button { padding: 0 12px; }
+  .call-control-button span { display: none; }
+  .transcript-drawer { right: 12px; bottom: 12px; width: calc(100vw - 24px); height: min(70dvh, 560px); }
+}

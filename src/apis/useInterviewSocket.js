@@ -1,16 +1,17 @@
 import { useCallback, useEffect,useRef,useState } from "react";
 import {  useNavigate } from "react-router";
 
-function useInterviewSocket(sessionId = null) {
+function useInterviewSocket() {
   const socketRef = useRef(null);
   const audioContextRef = useRef(null);
   const workletNodeRef = useRef(null);
-  const mediaSourceRef = useRef(null);
   const queueTimeRef = useRef(0);
   const micStreamRef = useRef(null);
   const SOCKET_URL = import.meta.env.VITE_API_BASE_URL;
   const [connected, setConnected] = useState(false);
   const [mediaSource, setMediaSource] = useState(null);
+  const [micStream, setMicStream] = useState(null);
+  const [isMicMuted, setIsMicMuted] = useState(false);
   const [transcript, setTranscript] = useState([]);
   const reconnectAttemptRef = useRef(0);
   const reconnectTimeoutRef = useRef(null);
@@ -29,6 +30,8 @@ function useInterviewSocket(sessionId = null) {
       audio: { sampleRate: 24000, channelCount: 1, echoCancellation: true },
     });
     micStreamRef.current = stream;
+    setMicStream(stream);
+    setIsMicMuted(false);
 
     const ctx = new AudioContext({ sampleRate: 24000 });
     await ctx.audioWorklet.addModule("/audioProcessor.js");
@@ -152,12 +155,21 @@ const scheduleReconnect = () => {
     clearTimeout(reconnectTimeoutRef.current);
     socketRef.current?.send(JSON.stringify({ type: "END_INTERVIEW" }));
   }, [socketRef.current]);
+  const toggleMute = useCallback(() => {
+    const nextMuted = !isMicMuted;
+    micStreamRef.current?.getAudioTracks().forEach((track) => {
+      track.enabled = !nextMuted;
+    });
+    setIsMicMuted(nextMuted);
+  }, [isMicMuted]);
   useEffect(() => {
     return () => {
       sessionStorage.clear();
       socketRef.current?.close();
       workletNodeRef.current?.disconnect();
       micStreamRef.current?.getTracks().forEach((t) => t.stop());
+      setMicStream(null);
+      setIsMicMuted(false);
       audioContextRef.current?.close();
     };
   }, []);
@@ -169,6 +181,12 @@ const scheduleReconnect = () => {
     mediaSource,
     transcript,
     endInterview,
+    toggleMute,
+    isMicMuted,
+    // UI-only references used by local speaking-state indicators.
+    audioContextRef,
+    queueTimeRef,
+    micStream,
   };
 }
 

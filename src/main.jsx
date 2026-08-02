@@ -95,6 +95,7 @@ const AppLayout = () => {
   const usePadding = padding((state) => state);
   const useTopBar = topBar((state) => state);
   const routerLocation = useLocation();
+  const isInterviewRoute = routerLocation.pathname.split("/")[1] === "interview";
   useEffect(() => {
     if (routerLocation.pathname === "/") {
       usePadding.setActive(false);
@@ -122,10 +123,10 @@ const AppLayout = () => {
     window.scrollTo(0, 0);
   }, [routerLocation.pathname]);
   return (
-    <div className="max-w-[840px] min-h-screen mx-auto relative  flex flex-col bg-secondary/10">
+    <div className={`max-w-[840px] mx-auto relative flex flex-col bg-secondary/10 ${isInterviewRoute ? "h-dvh overflow-hidden" : "min-h-screen"}`}>
       <TopBar />
       <div
-        className={`flex-1  page-transition2 overflow-x-hidden ${usePadding.isActive ? "px-[20px]" : ""} ${["test", ""].includes(routerLocation.pathname.slice(1)) ? "" : "py-[20px]"}`}
+        className={`flex-1 min-h-0 page-transition2 overflow-x-hidden ${isInterviewRoute ? "overflow-y-hidden p-0" : `${usePadding.isActive ? "px-[20px]" : ""} ${["test", ""].includes(routerLocation.pathname.slice(1)) ? "" : "py-[20px]"}`}`}
         key={routerLocation.pathname}
       >
         <Outlet />
