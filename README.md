@@ -11,4 +11,9 @@ The platform focuses on helping you identify your strengths, improve weak areas,
 - 🧠 AI-generated skill-based tests (MCQ + text)  
 - 🎯 Personalized tests based on your background  
 - 📊 Performance tracking and insights  
-- 🚀 Focused interview preparation  
+- 🚀 Focused interview preparation
+
+
+## 📹 Demo
+[![Watch Demo](https://image.mux.com/swxtlyqaoozs4Lh5akj4benLZmHskwMZx8i01AwflVOE/animated.gif?start=90&end=100&width=640&fps=30)](https://player.mux.com/swxtlyqaoozs4Lh5akj4benLZmHskwMZx8i01AwflVOE)
+
