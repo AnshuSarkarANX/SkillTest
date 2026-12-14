@@ -15,5 +15,5 @@ The platform focuses on helping you identify your strengths, improve weak areas,
 
 
 ## 📹 Demo
-[![Watch Demo](https://image.mux.com/swxtlyqaoozs4Lh5akj4benLZmHskwMZx8i01AwflVOE/animated.gif?start=90&end=100&width=640&fps=30)](https://player.mux.com/swxtlyqaoozs4Lh5akj4benLZmHskwMZx8i01AwflVOE)
+[![Watch Demo](https://image.mux.com/swxtlyqaoozs4Lh5akj4benLZmHskwMZx8i01AwflVOE/animated.gif?start=40&end=50&width=640&fps=30)](https://player.mux.com/swxtlyqaoozs4Lh5akj4benLZmHskwMZx8i01AwflVOE)
 
